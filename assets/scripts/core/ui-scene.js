@@ -5632,23 +5632,24 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
             container,
             0,
             -20,
-            "Prefer Web Dashers API",
-            () => window.gdApiProxyMode === "webdashers",
-            (enabled) => window.setGdApiProxyMode(enabled ? "webdashers" : "direct"),
+            "Prefer official Geometry Dash API",
+            () => window.useDirectInternet !== false,
+            (enabled) => window.setGdApiProxyMode(enabled ? "direct" : "webdashers"),
             null,
             23,
             false,
             null
           );
 
-          const endpoint = this.add.bitmapText(0, 55, "goldFont", "gdapi.cjtg999.lol", 26).setOrigin(0.5);
+          const endpoint = this.add.bitmapText(0, 55, "goldFont", "www.boomlings.com/database", 24).setOrigin(0.5);
+          if (endpoint.width > 680) endpoint.setScale(680 / endpoint.width);
           container.add(endpoint);
 
           const fallbackNote = this.add.bitmapText(
             0,
             105,
             "goldFont",
-            "Other configured proxies remain available as fallbacks.",
+            "Community proxies remain available if direct access fails.",
             19
           ).setOrigin(0.5).setAlpha(0.8);
           if (fallbackNote.width > 680) fallbackNote.setScale(680 / fallbackNote.width);
