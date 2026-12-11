@@ -51,8 +51,25 @@ window.loadIconEffectTextures = (scene, kind, id) => {
   }
 };
 
+const GD_API_PROXY_URL = "https://gdapi.cjtg999.lol";
+window._gdProxyUrl = GD_API_PROXY_URL;
+
+const storedApiProxyMode = localStorage.getItem("gd_api_proxy_mode");
 const storedUseDirectInternet = localStorage.getItem("gd_useDirectInternet");
-window.useDirectInternet = storedUseDirectInternet === null ? true : storedUseDirectInternet === "true";
+window.gdApiProxyMode = storedApiProxyMode === "webdashers" ||
+  (storedApiProxyMode === null && storedUseDirectInternet === "false")
+  ? "webdashers"
+  : "direct";
+window.useDirectInternet = window.gdApiProxyMode !== "webdashers";
+
+window.setGdApiProxyMode = function (mode) {
+  window.gdApiProxyMode = mode === "webdashers" ? "webdashers" : "direct";
+  window.useDirectInternet = window.gdApiProxyMode !== "webdashers";
+  localStorage.setItem("gd_api_proxy_mode", window.gdApiProxyMode);
+  localStorage.setItem("gd_useDirectInternet", String(window.useDirectInternet));
+  window._gdProxyUrl = GD_API_PROXY_URL;
+  if (typeof window._resetGdProxy === "function") window._resetGdProxy();
+};
 window.getGdApiBase = function () {
   if (window.useDirectInternet) return "https://www.boomlings.com/database";
   return (window._gdProxyUrl || "").replace(/\/$/, "");
