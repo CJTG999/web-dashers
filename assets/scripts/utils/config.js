@@ -99,12 +99,12 @@ window.fetchGdApi = async function (path, options = {}) {
   throw lastError || new Error("No GD API endpoint available");
 };
 window.getGdAudioUrl = function (songUrl) {
-  if (window.useDirectInternet) return songUrl;
-  const proxyBase = (window._gdProxyUrl || "").replace(/\/$/, "");
-  return proxyBase ? `${proxyBase}/audio-proxy?url=${encodeURIComponent(songUrl)}` : songUrl;
+  // Audio files are hosted separately from the Boomlings API.
+  // Keep their original CDN URL instead of routing them through the PHP API proxy.
+  return songUrl;
 };
 window.fetchGdAudio = async function (songUrl, options = {}) {
-  const directUrl = window.useDirectInternet ? songUrl : null;
+  const directUrl = songUrl; // Audio CDN requests are independent of the selected GD API proxy.
   const proxyBase = (window._gdProxyUrl || "").replace(/\/$/, "");
   const proxyUrl = proxyBase ? `${proxyBase}/audio-proxy?url=${encodeURIComponent(songUrl)}` : null;
   const urls = [];
