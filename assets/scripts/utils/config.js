@@ -51,8 +51,9 @@ window.loadIconEffectTextures = (scene, kind, id) => {
   }
 };
 
-const GD_API_PROXY_URL = "https://gdapi.cjtg999.lol";
-window._gdProxyUrl = GD_API_PROXY_URL;
+// Keep a community proxy available only as a fallback when the official API cannot be reached.
+const GD_API_FALLBACK_URL = "https://ishy-gd-proxy.ishanarunraj.workers.dev";
+window._gdProxyUrl = GD_API_FALLBACK_URL;
 
 const storedApiProxyMode = localStorage.getItem("gd_api_proxy_mode");
 const storedUseDirectInternet = localStorage.getItem("gd_useDirectInternet");
@@ -67,7 +68,7 @@ window.setGdApiProxyMode = function (mode) {
   window.useDirectInternet = window.gdApiProxyMode !== "webdashers";
   localStorage.setItem("gd_api_proxy_mode", window.gdApiProxyMode);
   localStorage.setItem("gd_useDirectInternet", String(window.useDirectInternet));
-  window._gdProxyUrl = GD_API_PROXY_URL;
+  window._gdProxyUrl = GD_API_FALLBACK_URL;
   if (typeof window._resetGdProxy === "function") window._resetGdProxy();
 };
 window.getGdApiBase = function () {
